@@ -1,0 +1,200 @@
+site_name: Backend Engineering Handbook
+site_description: "From SDE-1 to Principal Engineer: A Progressive Curriculum"
+site_url: https://your-username.github.io/backend-engineering-handbook/
+docs_dir: docs
+
+repo_url: https://github.com/your-username/backend-engineering-handbook
+repo_name: backend-engineering-handbook
+
+theme:
+  name: material
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+  features:
+    - navigation.instant         # SPA-like navigation (fast page switches)
+    - navigation.instant.progress # Loading progress indicator
+    - navigation.tracking        # URL updates as you scroll
+    - navigation.tabs            # Top-level sections as tabs
+    - navigation.tabs.sticky     # Tabs stay visible on scroll
+    - navigation.sections        # Sections rendered as groups in sidebar
+    - navigation.expand          # Expand all sections by default
+    - navigation.top             # Back-to-top button
+    - navigation.footer          # Previous/Next page links in footer
+    - search.suggest             # Search suggestions
+    - search.highlight           # Highlight search results in page
+    - content.code.copy          # Copy button on code blocks
+    - toc.follow                 # ToC follows scroll position
+
+  icon:
+    repo: fontawesome/brands/github
+
+# Extensions for better markdown rendering
+markdown_extensions:
+  - admonition                   # Callout boxes (note, warning, tip)
+  - pymdownx.details             # Collapsible sections
+  - pymdownx.superfences         # Fenced code blocks with tabs
+  - pymdownx.highlight:          # Syntax highlighting
+      anchor_linenums: true
+  - pymdownx.inlinehilite        # Inline code highlighting
+  - pymdownx.tabbed:             # Content tabs
+      alternate_style: true
+  - pymdownx.tasklist:           # Task lists
+      custom_checkbox: true
+  - tables                       # Tables
+  - toc:                         # Table of contents
+      permalink: true
+      toc_depth: 3
+  - attr_list                    # Add attributes to elements
+  - md_in_html                   # Markdown inside HTML
+
+plugins:
+  - search:                      # Built-in search
+      lang: en
+  - offline                      # PWA/offline support
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/your-username/backend-engineering-handbook
+
+# Navigation structure
+nav:
+  - Home: README.md
+
+  - "I. Database Internals":
+    - Overview: volume-01-database/README.md
+    - "1. Query Execution Pipeline": volume-01-database/ch01-query-execution-pipeline.md
+    - "2. Storage Engines & InnoDB": volume-01-database/ch02-storage-engines.md
+    - "3. B+ Trees & Clustered Indexes": volume-01-database/ch03-btree-clustered-indexes.md
+    - "4. Secondary Indexes & Bookmark Lookups": volume-01-database/ch04-secondary-indexes.md
+    - "5. Covering & Composite Indexes": volume-01-database/ch05-covering-composite-indexes.md
+    - "6. The Optimizer": volume-01-database/ch06-optimizer.md
+    - "7. EXPLAIN & Query Analysis": volume-01-database/ch07-explain.md
+    - "8. ORDER BY, GROUP BY, Filesort": volume-01-database/ch08-sorting-grouping.md
+    - "9. Transactions & MVCC": volume-01-database/ch09-transactions-mvcc.md
+    - "10. Isolation & Locking": volume-01-database/ch10-isolation-locking.md
+    - "11. WAL, Redo Log, Recovery": volume-01-database/ch11-wal-redo-recovery.md
+    - "12. Buffer Pool & Memory": volume-01-database/ch12-buffer-pool.md
+    - "13. Binary Log & 2PC": volume-01-database/ch13-binlog-2pc.md
+    - "14. Replication": volume-01-database/ch14-replication.md
+    - "📝 30-Min Revision": volume-01-database/volume-01-revision.md
+    - "📋 Interview Cheat Sheet": volume-01-database/volume-01-interview-cheatsheet.md
+
+  - "II. Distributed Systems":
+    - Overview: volume-02-distributed/README.md
+    - "1. Consistency Models": volume-02-distributed/ch01-consistency-models.md
+    - "2. CAP Theorem": volume-02-distributed/ch02-cap-theorem.md
+    - "3. Quorums": volume-02-distributed/ch03-quorums.md
+    - "4. Raft Leader Election": volume-02-distributed/ch04-raft-leader-election.md
+    - "5. Raft Log Replication": volume-02-distributed/ch05-raft-log-replication.md
+    - "6. Snapshots & Membership": volume-02-distributed/ch06-raft-snapshots.md
+    - "7. Distributed Transactions & 2PC": volume-02-distributed/ch07-distributed-transactions.md
+    - "8. Saga Pattern": volume-02-distributed/ch08-saga-pattern.md
+    - "9. Transactional Outbox & Inbox": volume-02-distributed/ch09-outbox-inbox.md
+    - "10. Idempotency & Exactly-Once": volume-02-distributed/ch10-idempotency.md
+    - "11. Circuit Breakers & Retries": volume-02-distributed/ch11-circuit-breakers.md
+    - "12. Deadlines, Bulkheads, Load Shedding": volume-02-distributed/ch12-deadlines-bulkheads.md
+    - "📝 30-Min Revision": volume-02-distributed/volume-02-revision.md
+
+  - "III. Caching":
+    - Overview: volume-03-caching/README.md
+    - "1. Cache Aside Pattern": volume-03-caching/ch01-cache-aside.md
+    - "2. Cache Invalidation": volume-03-caching/ch02-cache-invalidation.md
+    - "3. Invalidation Races": volume-03-caching/ch03-invalidation-races.md
+    - "4. Cache Stampede": volume-03-caching/ch04-cache-stampede.md
+    - "5. TTL, Jitter, Soft Expiration": volume-03-caching/ch05-ttl-jitter.md
+    - "6. Warming & Penetration": volume-03-caching/ch06-warming-penetration.md
+    - "7. Breakdown & Avalanche": volume-03-caching/ch07-breakdown-avalanche.md
+    - "8. Read/Write Through": volume-03-caching/ch08-read-write-through.md
+    - "9. Redis Cluster & Hot Keys": volume-03-caching/ch09-redis-cluster.md
+    - "10. Cache Consistency": volume-03-caching/ch10-cache-consistency.md
+    - "11. Consistent Hashing": volume-03-caching/ch11-consistent-hashing.md
+    - "📝 30-Min Revision": volume-03-caching/volume-03-revision.md
+
+  - "IV. Messaging":
+    - Overview: volume-04-messaging/README.md
+    - "1. Queues vs. Streams": volume-04-messaging/ch01-queues-vs-streams.md
+    - "2. Ordering & Delivery": volume-04-messaging/ch02-ordering-delivery.md
+    - "3. Consumer Groups": volume-04-messaging/ch03-consumer-groups.md
+    - "4. Kafka & Redpanda": volume-04-messaging/ch04-kafka-redpanda.md
+    - "5. RabbitMQ": volume-04-messaging/ch05-rabbitmq.md
+    - "6. Celery": volume-04-messaging/ch06-celery.md
+    - "7. NATS & JetStream": volume-04-messaging/ch07-nats-jetstream.md
+    - "8. Dead Letter Queues": volume-04-messaging/ch08-dead-letter-queues.md
+    - "9. Backpressure": volume-04-messaging/ch09-backpressure.md
+    - "10. Stream Processing": volume-04-messaging/ch10-stream-processing.md
+    - "11. Event Sourcing & CQRS": volume-04-messaging/ch11-event-sourcing-cqrs.md
+    - "12. Technology Comparison": volume-04-messaging/ch12-comparison.md
+    - "📝 30-Min Revision": volume-04-messaging/volume-04-revision.md
+
+  - "V. API Design":
+    - Overview: volume-05-api-design/README.md
+    - "1. REST API Design": volume-05-api-design/ch01-rest-design.md
+    - "2. gRPC & Protocol Buffers": volume-05-api-design/ch02-grpc.md
+    - "3. API Versioning": volume-05-api-design/ch03-versioning.md
+    - "4. Pagination": volume-05-api-design/ch04-pagination.md
+    - "5. Authentication & Authorization": volume-05-api-design/ch05-auth.md
+    - "6. Rate Limiting": volume-05-api-design/ch06-rate-limiting.md
+    - "7. Real-Time Communication": volume-05-api-design/ch07-realtime.md
+    - "8. API Gateways": volume-05-api-design/ch08-api-gateways.md
+
+  - "VI. Scalability":
+    - Overview: volume-06-scalability/README.md
+    - "1. Load Balancers": volume-06-scalability/ch01-load-balancers.md
+    - "2. CDNs & Reverse Proxies": volume-06-scalability/ch02-cdn-proxy.md
+    - "3. Read Replicas at Scale": volume-06-scalability/ch03-read-replicas.md
+    - "4. Database Sharding": volume-06-scalability/ch04-sharding.md
+    - "5. Consistent Hashing for Sharding": volume-06-scalability/ch05-consistent-hashing-sharding.md
+    - "6. Service Discovery": volume-06-scalability/ch06-service-discovery.md
+    - "7. Kubernetes": volume-06-scalability/ch07-kubernetes.md
+    - "8. Autoscaling": volume-06-scalability/ch08-autoscaling.md
+    - "9. Multi-Region Systems": volume-06-scalability/ch09-multi-region.md
+
+  - "VII. Observability":
+    - Overview: volume-07-observability/README.md
+    - "1. Structured Logging": volume-07-observability/ch01-logging.md
+    - "2. Metrics": volume-07-observability/ch02-metrics.md
+    - "3. Distributed Tracing": volume-07-observability/ch03-tracing.md
+    - "4. OpenTelemetry": volume-07-observability/ch04-opentelemetry.md
+    - "5. Dashboards & Alerting": volume-07-observability/ch05-alerting.md
+    - "6. SLI, SLO, SLA": volume-07-observability/ch06-slo.md
+    - "7. Error Budgets": volume-07-observability/ch07-error-budgets.md
+    - "8. Incident Response": volume-07-observability/ch08-incidents.md
+
+  - "VIII. System Design":
+    - Overview: volume-08-system-design/README.md
+    - "1. Video Streaming (DRM)": volume-08-system-design/ch01-video-streaming.md
+    - "2. Examination Platform": volume-08-system-design/ch02-exam-platform.md
+    - "3. Ride-Sharing": volume-08-system-design/ch03-ride-sharing.md
+    - "4. Payment System": volume-08-system-design/ch04-payment-system.md
+    - "5. Messaging Platform": volume-08-system-design/ch05-messaging-platform.md
+    - "6. Notification Platform": volume-08-system-design/ch06-notification-platform.md
+    - "7. Social Network Feed": volume-08-system-design/ch07-social-feed.md
+    - "8. Collaborative Editor": volume-08-system-design/ch08-collaborative-editor.md
+    - "9. AI Recommendation Engine": volume-08-system-design/ch09-recommendation-engine.md
+
+  - Resources:
+    - Glossary: glossary/README.md
+    - References: references/README.md
+    - Revision Guides: revision/README.md
+    - Diagrams: diagrams/README.md
