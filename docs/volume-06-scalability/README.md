@@ -17,6 +17,10 @@
 | 7 | [Kubernetes Fundamentals](ch07-kubernetes.md) | Pods, services, deployments, networking model |
 | 8 | [Autoscaling](ch08-autoscaling.md) | HPA, VPA, KEDA, predictive scaling |
 | 9 | [Multi-Region Systems](ch09-multi-region.md) | Active-active, active-passive, data locality, latency |
+| 10 | [Monoliths, Microservices & DR](ch10-monoliths-microservices-dr.md) | Modular monolith, extraction, RTO/RPO, DR strategies |
+| 11 | [Internet Infrastructure](ch11-internet-infrastructure.md) | TCP/UDP/QUIC, DNS, HTTP versions, proxies |
+| 12 | [CI/CD & Deployment Strategies](ch12-cicd-deployment.md) | Rolling, blue-green, canary, feature flags, GitOps |
+| 13 | [Geohashing & Spatial Indexing](ch13-geohashing-spatial.md) | Geohash, quadtrees, Redis GEO, PostGIS |
 
 ---
 

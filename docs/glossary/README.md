@@ -86,4 +86,4 @@ Key terms used throughout the Backend Engineering Handbook. Terms are grouped by
 
 ---
 
-*Terms for Volumes II-VIII will be added as those volumes are written.*
+*Terms for Volumes II-X will be expanded in future updates.*

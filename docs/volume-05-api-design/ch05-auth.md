@@ -65,6 +65,50 @@ Rule: allow IF user.department == resource.department
 - Include minimal claims. Sensitive data stays in the database, not the token.
 - **Never store JWTs in localStorage** (XSS vulnerable). Use httpOnly cookies or in-memory.
 
+### Single Sign-On (SSO)
+
+SSO lets users authenticate once and access multiple applications without re-logging:
+
+```
+  User → App A → "Not logged in" → Redirect to Identity Provider (IdP)
+  User → IdP → Login with credentials → IdP issues token
+  User → App A → Token verified → Logged in ✓
+  User → App B → Token verified (same IdP) → Logged in ✓ (no re-login!)
+```
+
+**Protocols:**
+- **SAML** (enterprise): XML-based, older, widely used in corporate environments (Okta, Azure AD)
+- **OIDC** (modern): JSON/JWT-based, built on OAuth 2.0. Simpler. Preferred for new systems.
+
+**Components:** Identity Provider (IdP) authenticates users. Service Provider (SP) trusts the IdP.
+
+**Production providers:** Okta, Auth0, Azure AD, Google Identity, Keycloak (self-hosted).
+
+### TLS, mTLS, and Transport Security
+
+**TLS (Transport Layer Security):** Encrypts data in transit. HTTPS = HTTP + TLS.
+
+```
+  Client → TLS handshake → Server presents certificate
+  Client verifies certificate against trusted CA
+  Symmetric encryption established → all data encrypted
+```
+
+**mTLS (Mutual TLS):** Both client AND server present certificates. Used for service-to-service in zero-trust architectures.
+
+```
+  Service A → presents its certificate → Service B
+  Service B → presents its certificate → Service A
+  Both verify each other → encrypted + authenticated channel
+  
+  Used by: Istio service mesh, internal microservice communication
+```
+
+**In practice:**
+- TLS for everything external (HTTPS everywhere, no exceptions)
+- mTLS for internal service-to-service (via service mesh like Istio/Linkerd)
+- TLS termination at the load balancer or API gateway (Vol V, Ch 8)
+
 ---
 
 ## Revision Box
@@ -73,6 +117,8 @@ Rule: allow IF user.department == resource.department
 - **Authorization**: what can you do (RBAC, ABAC)
 - JWT: stateless, self-contained, verify with public key. Short-lived (15 min).
 - OAuth 2.0: Authorization Code (web), Client Credentials (service-to-service), PKCE (mobile)
+- **SSO**: authenticate once, access multiple apps. OIDC (modern) or SAML (enterprise).
+- **TLS**: encrypt in transit (HTTPS). **mTLS**: mutual auth for service-to-service.
 - RBAC for simple role hierarchies; ABAC for complex attribute-based rules
 - Never store sensitive data in JWT payload (base64 decoded, not encrypted)
 

@@ -97,6 +97,9 @@ nav:
     - "12. Buffer Pool & Memory": volume-01-database/ch12-buffer-pool.md
     - "13. Binary Log & 2PC": volume-01-database/ch13-binlog-2pc.md
     - "14. Replication": volume-01-database/ch14-replication.md
+    - "15. NoSQL & Data Modeling": volume-01-database/ch15-nosql-data-modeling.md
+    - "16. Database Federation": volume-01-database/ch16-database-federation.md
+    - "17. MongoDB Internals": volume-01-database/ch17-mongodb-internals.md
     - "📝 30-Min Revision": volume-01-database/volume-01-revision.md
     - "📋 Interview Cheat Sheet": volume-01-database/volume-01-interview-cheatsheet.md
 
@@ -114,7 +117,9 @@ nav:
     - "10. Idempotency & Exactly-Once": volume-02-distributed/ch10-idempotency.md
     - "11. Circuit Breakers & Retries": volume-02-distributed/ch11-circuit-breakers.md
     - "12. Deadlines, Bulkheads, Load Shedding": volume-02-distributed/ch12-deadlines-bulkheads.md
+    - "13. Distributed ID Generation": volume-02-distributed/ch13-distributed-id-generation.md
     - "📝 30-Min Revision": volume-02-distributed/volume-02-revision.md
+    - "📋 Interview Cheat Sheet": volume-02-distributed/volume-02-interview-cheatsheet.md
 
   - "III. Caching":
     - Overview: volume-03-caching/README.md
@@ -126,10 +131,12 @@ nav:
     - "6. Warming & Penetration": volume-03-caching/ch06-warming-penetration.md
     - "7. Breakdown & Avalanche": volume-03-caching/ch07-breakdown-avalanche.md
     - "8. Read/Write Through": volume-03-caching/ch08-read-write-through.md
-    - "9. Redis Cluster & Hot Keys": volume-03-caching/ch09-redis-cluster.md
+    - "9. Redis in Production": volume-03-caching/ch09-redis-cluster.md
     - "10. Cache Consistency": volume-03-caching/ch10-cache-consistency.md
     - "11. Consistent Hashing": volume-03-caching/ch11-consistent-hashing.md
+    - "12. Bloom Filters & Probabilistic Data Structures": volume-03-caching/ch12-bloom-filters.md
     - "📝 30-Min Revision": volume-03-caching/volume-03-revision.md
+    - "📋 Interview Cheat Sheet": volume-03-caching/volume-03-interview-cheatsheet.md
 
   - "IV. Messaging":
     - Overview: volume-04-messaging/README.md
@@ -146,17 +153,21 @@ nav:
     - "11. Event Sourcing & CQRS": volume-04-messaging/ch11-event-sourcing-cqrs.md
     - "12. Technology Comparison": volume-04-messaging/ch12-comparison.md
     - "📝 30-Min Revision": volume-04-messaging/volume-04-revision.md
+    - "📋 Interview Cheat Sheet": volume-04-messaging/volume-04-interview-cheatsheet.md
 
   - "V. API Design":
     - Overview: volume-05-api-design/README.md
     - "1. REST API Design": volume-05-api-design/ch01-rest-design.md
-    - "2. gRPC & Protocol Buffers": volume-05-api-design/ch02-grpc.md
+    - "2. gRPC, GraphQL & Protobuf": volume-05-api-design/ch02-grpc.md
     - "3. API Versioning": volume-05-api-design/ch03-versioning.md
     - "4. Pagination": volume-05-api-design/ch04-pagination.md
     - "5. Authentication & Authorization": volume-05-api-design/ch05-auth.md
     - "6. Rate Limiting": volume-05-api-design/ch06-rate-limiting.md
     - "7. Real-Time Communication": volume-05-api-design/ch07-realtime.md
     - "8. API Gateways": volume-05-api-design/ch08-api-gateways.md
+    - "9. OpenAPI & API Specifications": volume-05-api-design/ch09-openapi.md
+    - "📝 30-Min Revision": volume-05-api-design/volume-05-revision.md
+    - "📋 Interview Cheat Sheet": volume-05-api-design/volume-05-interview-cheatsheet.md
 
   - "VI. Scalability":
     - Overview: volume-06-scalability/README.md
@@ -169,6 +180,12 @@ nav:
     - "7. Kubernetes": volume-06-scalability/ch07-kubernetes.md
     - "8. Autoscaling": volume-06-scalability/ch08-autoscaling.md
     - "9. Multi-Region Systems": volume-06-scalability/ch09-multi-region.md
+    - "10. Monoliths, Microservices & DR": volume-06-scalability/ch10-monoliths-microservices-dr.md
+    - "11. Internet Infrastructure": volume-06-scalability/ch11-internet-infrastructure.md
+    - "12. CI/CD & Deployment": volume-06-scalability/ch12-cicd-deployment.md
+    - "13. Geohashing & Spatial Indexing": volume-06-scalability/ch13-geohashing-spatial.md
+    - "📝 30-Min Revision": volume-06-scalability/volume-06-revision.md
+    - "📋 Interview Cheat Sheet": volume-06-scalability/volume-06-interview-cheatsheet.md
 
   - "VII. Observability":
     - Overview: volume-07-observability/README.md
@@ -180,6 +197,9 @@ nav:
     - "6. SLI, SLO, SLA": volume-07-observability/ch06-slo.md
     - "7. Error Budgets": volume-07-observability/ch07-error-budgets.md
     - "8. Incident Response": volume-07-observability/ch08-incidents.md
+    - "9. Chaos Engineering": volume-07-observability/ch09-chaos-engineering.md
+    - "📝 30-Min Revision": volume-07-observability/volume-07-revision.md
+    - "📋 Interview Cheat Sheet": volume-07-observability/volume-07-interview-cheatsheet.md
 
   - "VIII. System Design":
     - Overview: volume-08-system-design/README.md
@@ -192,9 +212,36 @@ nav:
     - "7. Social Network Feed": volume-08-system-design/ch07-social-feed.md
     - "8. Collaborative Editor": volume-08-system-design/ch08-collaborative-editor.md
     - "9. AI Recommendation Engine": volume-08-system-design/ch09-recommendation-engine.md
+    - "10. URL Shortener": volume-08-system-design/ch10-url-shortener.md
+    - "📝 30-Min Revision": volume-08-system-design/volume-08-revision.md
+    - "📋 Interview Cheat Sheet": volume-08-system-design/volume-08-interview-cheatsheet.md
 
   - Resources:
     - Glossary: glossary/README.md
     - References: references/README.md
     - Revision Guides: revision/README.md
     - Diagrams: diagrams/README.md
+    - "Back-of-Envelope Estimation": references/appendix-estimation.md
+
+  - "IX. Language Internals":
+    - Overview: volume-09-language-internals/README.md
+    - "1. Python Internals": volume-09-language-internals/ch01-python-internals.md
+    - "2. JavaScript/Node.js": volume-09-language-internals/ch02-javascript-internals.md
+    - "3. Go Internals": volume-09-language-internals/ch03-go-internals.md
+    - "4. PHP Internals": volume-09-language-internals/ch04-php-internals.md
+    - "5. C Memory & Systems": volume-09-language-internals/ch05-c-memory.md
+    - "6. Concurrency Models Compared": volume-09-language-internals/ch06-concurrency-compared.md
+    - "📝 30-Min Revision": volume-09-language-internals/volume-09-revision.md
+    - "📋 Interview Cheat Sheet": volume-09-language-internals/volume-09-interview-cheatsheet.md
+
+  - "X. AWS & Cloud":
+    - Overview: volume-10-cloud-aws/README.md
+    - "1. AWS Compute": volume-10-cloud-aws/ch01-aws-compute.md
+    - "2. AWS Databases": volume-10-cloud-aws/ch02-aws-databases.md
+    - "3. AWS Messaging": volume-10-cloud-aws/ch03-aws-messaging.md
+    - "4. AWS Networking & CDN": volume-10-cloud-aws/ch04-aws-networking.md
+    - "5. AWS Storage": volume-10-cloud-aws/ch05-aws-storage.md
+    - "6. AWS Observability & Security": volume-10-cloud-aws/ch06-aws-observability.md
+    - "7. AWS Cost Optimization": volume-10-cloud-aws/ch07-aws-cost.md
+    - "📝 30-Min Revision": volume-10-cloud-aws/volume-10-revision.md
+    - "📋 Interview Cheat Sheet": volume-10-cloud-aws/volume-10-interview-cheatsheet.md

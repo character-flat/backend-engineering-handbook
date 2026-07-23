@@ -16,6 +16,7 @@
 | 6 | [SLI, SLO, and SLA](ch06-slo.md) | Service level indicators/objectives/agreements |
 | 7 | [Error Budgets](ch07-error-budgets.md) | Reliability targets, burn rate, budget-based decisions |
 | 8 | [Incident Response and Postmortems](ch08-incidents.md) | On-call, escalation, blameless postmortems |
+| 9 | [Chaos Engineering](ch09-chaos-engineering.md) | Experiment design, blast radius, game days, tools (Litmus, FIS, Gremlin) |
 
 ---
 

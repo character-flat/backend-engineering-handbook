@@ -32,3 +32,4 @@ Each design follows a structured approach:
 | 7 | [Social Network Feed](ch07-social-feed.md) | I (indexes), III (fan-out cache), IV (events), VI (sharding) |
 | 8 | [Collaborative Editor](ch08-collaborative-editor.md) | II (CRDT), V (WebSocket), VI (multi-region) |
 | 9 | [AI Recommendation Engine](ch09-recommendation-engine.md) | I (data store), IV (stream processing), VI (serving layer) |
+| 10 | [URL Shortener](ch10-url-shortener.md) | I (NoSQL), II (ID generation), III (cache), VI (sharding) |

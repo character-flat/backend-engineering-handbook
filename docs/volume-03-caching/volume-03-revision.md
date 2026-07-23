@@ -50,11 +50,17 @@
 - **Write Behind**: cache writes to DB asynchronously (fast, risk of data loss)
 - Cache Aside is most common; Write Behind for high-write non-critical data
 
-## Redis Cluster & Hot Keys (Ch 9)
-- 16,384 hash slots distributed across masters. Key → slot: `CRC16(key) mod 16384`
+## Redis in Production (Ch 9)
+- **Data structures**: String, Hash, List, Set, Sorted Set, HyperLogLog, Stream, GEO, Bitmap
+- **Eviction policies**: `allkeys-lfu` (pure cache), `volatile-lru` (mixed), NEVER `noeviction` for cache
+- **Persistence**: RDB (snapshots, fast load, data gap), AOF (append log, ~1s loss), Hybrid (both — default)
+- **Sentinel**: automatic failover for single-shard; 3 sentinels, quorum detection, 5-30s failover
+- **Cluster**: 16,384 hash slots across masters. `CRC16(key) mod 16384`
 - **Hash tags** `{tag}` force keys to same slot
 - **Hot key** mitigation: key replication (N copies), L1 in-memory cache, read from replicas
-- Failover: ~1-2s (replica promotion). Resharding: online.
+- Sentinel for <100GB (single shard). Cluster for >100GB (horizontal).
+- Failover: Sentinel ~5-30s, Cluster ~1-2s
+- **When NOT to use**: primary DB for critical data, data > RAM, complex queries, strong consistency
 
 ## Distributed Cache Consistency (Ch 10)
 - Cache + replica = replica lag makes stale data persist in cache
@@ -67,6 +73,15 @@
 - **Consistent hashing**: ring-based, adding server remaps ~1/N keys only
 - **Virtual nodes**: 100-200 per server for even distribution and weighted assignment
 - Used by: Memcached clients, DynamoDB, CDNs
+
+## Bloom Filters & Probabilistic Data Structures (Ch 12)
+- **Bloom filter**: bit array + k hash functions. "Definitely NOT in set" or "probably in set."
+- **No false negatives**, ~1% false positives. ~10 bits/element for 1% FP rate.
+- 1B items: hash set = 64 GB, Bloom filter = 1.2 GB — **50× smaller**.
+- Use cases: cache penetration prevention, web crawler dedup, LSM-tree disk read avoidance.
+- **Cannot delete** from standard Bloom filter → use counting Bloom filter or Cuckoo filter.
+- **HyperLogLog**: count distinct elements (~0.81% error, 12 KB fixed). Redis `PFADD`/`PFCOUNT`.
+- **Count-Min Sketch**: estimate frequency of elements. Top-K heavy hitters.
 
 ---
 

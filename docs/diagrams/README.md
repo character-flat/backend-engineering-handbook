@@ -83,4 +83,4 @@ All diagrams in this handbook use ASCII art for portability and version control 
 
 ---
 
-*Additional diagrams will be added as volumes are written.*
+*Additional diagrams will be added in future updates.*

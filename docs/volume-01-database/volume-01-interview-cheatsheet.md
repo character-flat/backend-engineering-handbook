@@ -21,6 +21,10 @@ Use this 5 minutes before walking into a database interview.
 | What is the buffer pool? | Page cache. LRU with midpoint insertion for scan resistance. 70-80% of RAM. |
 | Async vs semi-sync replication? | Async: no wait. Semi-sync: wait for one replica to receive (not apply). |
 | Read-after-write with replicas? | Read from primary after write, or GTID-based routing, or causal tokens. |
+| SQL vs NoSQL — how to decide? | Match data model to access pattern. Relational + JOINs → SQL. Document/nested → MongoDB. Key-value → Redis/DynamoDB. |
+| Federation vs sharding? | Federation splits by domain (users DB, orders DB). Sharding splits one table's rows across servers. |
+| MongoDB shard key choice? | High cardinality, query-aligned. Never monotonic `_id` (creates hot shard). Hashed for even distribution. |
+| MongoDB WiredTiger cache? | Default: 50% of (RAM − 1 GB). Stores BSON documents. B-Tree indexes (not B+ Tree). |
 
 ---
 
@@ -93,6 +97,10 @@ Drop these naturally in conversation:
 - **Causal consistency** (not just "read from primary")
 - **Branching factor** (not just "B+ Tree fast")
 - **Handler API** (not just "storage engine")
+- **Polyglot persistence** (not just "use NoSQL")
+- **ESR rule** (not just "create an index")
+- **Oplog window** (not just "MongoDB replication")
+- **Strangler fig migration** (not just "move to microservices")
 
 ---
 
@@ -109,3 +117,12 @@ Drop these naturally in conversation:
 
 **Trap:** "Adding more replicas improves write performance?"
 **Answer:** No. Every replica must apply every write. Replicas scale reads only. Writes need sharding.
+
+**Trap:** "NoSQL means no schema."
+**Answer:** NoSQL means no *enforced* schema. Your application still has an implicit schema. Use schema validation (MongoDB schema validation, Avro for Kafka).
+
+**Trap:** "Federation and sharding are the same thing."
+**Answer:** Federation splits by domain (users DB, orders DB). Sharding splits one table's rows across servers. They're complementary — federate first, then shard hot domains.
+
+**Trap:** "MongoDB doesn't support transactions."
+**Answer:** Multi-document ACID transactions work since MongoDB 4.0 (replica sets) and 4.2 (sharded clusters). But they have overhead — design schema to minimize cross-document transactions.

@@ -93,6 +93,27 @@ Speed-run every concept in Volume I. Use before interviews or when returning to 
 - **Read-after-write consistency**: primary reads, GTID-based routing, or causal tokens.
 - Replicas help reads, NOT writes. Write scaling requires sharding.
 
+## NoSQL & Data Modeling (Ch 15)
+- **Normalization** (1NF→3NF): eliminate redundancy, each fact stored once.
+- **Denormalization**: add redundancy for read performance. Only when measured, not premature.
+- **SQL vs NoSQL**: SQL for structured data, JOINs, ACID. NoSQL for flexible schema, horizontal scale.
+- Types: **Document** (MongoDB), **Key-Value** (Redis/DynamoDB), **Wide-Column** (Cassandra), **Graph** (Neo4j), **Time-Series** (InfluxDB).
+- **Polyglot persistence**: use multiple databases, each for its optimal workload.
+
+## Database Federation (Ch 16)
+- **Federation** splits by domain (users DB, orders DB); **sharding** splits by rows.
+- Cross-domain JOINs impossible → use API composition, denormalization, CQRS read model, or data warehouse.
+- Cross-domain consistency via **Saga pattern** + **transactional outbox**.
+- Migrate with **strangler fig**: dual-write → flip reads → flip writes → remove sync.
+
+## MongoDB Internals (Ch 17)
+- **WiredTiger**: B-Tree indexes (not B+), BSON documents, journal (WAL), Snappy compression.
+- Cache: 50% of (RAM − 1 GB). Max document size: 16 MB.
+- **Embed** 1:1/1:few read together; **reference** 1:many or independently updated.
+- **ESR rule** for indexes: Equality → Sort → Range.
+- **Replica sets**: oplog-based replication, automatic failover (~10-30s). Use `w: "majority"`.
+- **Shard key**: high cardinality, query-aligned. Never monotonic `_id` (hot shard).
+
 ---
 
 ## Key Numbers to Remember

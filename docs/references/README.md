@@ -76,4 +76,4 @@ Authoritative sources cited throughout the Backend Engineering Handbook, ordered
 
 ---
 
-*References for Volumes IV-VIII will be added as those volumes are written.*
+*References for additional volumes will be expanded in future updates.*

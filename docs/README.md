@@ -20,18 +20,20 @@ That is what this handbook builds.
 
 ## Structure
 
-The handbook is organized into eight volumes. Each builds upon the previous.
+The handbook is organized into ten volumes. Each builds upon the previous.
 
 | Volume | Title | Goal |
 |--------|-------|------|
-| [I](volume-01-database/) | **Database Internals** | Understand exactly what happens between SQL and disk |
-| [II](volume-02-distributed/) | **Distributed Systems** | Understand how multiple machines behave like one |
-| [III](volume-03-caching/) | **Caching** | Scale reads while preserving acceptable correctness |
-| [IV](volume-04-messaging/) | **Messaging & Stream Processing** | Move data between systems reliably |
-| [V](volume-05-api-design/) | **API & Service Design** | Design interfaces that survive evolution |
-| [VI](volume-06-scalability/) | **Scalability** | Handle growth without rewriting everything |
-| [VII](volume-07-observability/) | **Observability** | Know what your system is doing in production |
-| [VIII](volume-08-system-design/) | **System Design** | Apply everything to real systems |
+| [I](volume-01-database/README.md) | **Database Internals** | Understand exactly what happens between SQL and disk |
+| [II](volume-02-distributed/README.md) | **Distributed Systems** | Understand how multiple machines behave like one |
+| [III](volume-03-caching/README.md) | **Caching** | Scale reads while preserving acceptable correctness |
+| [IV](volume-04-messaging/README.md) | **Messaging & Stream Processing** | Move data between systems reliably |
+| [V](volume-05-api-design/README.md) | **API & Service Design** | Design interfaces that survive evolution |
+| [VI](volume-06-scalability/README.md) | **Scalability** | Handle growth without rewriting everything |
+| [VII](volume-07-observability/README.md) | **Observability** | Know what your system is doing in production |
+| [VIII](volume-08-system-design/README.md) | **System Design** | Apply everything to real systems |
+| [IX](volume-09-language-internals/README.md) | **Language Internals** | Understand runtime internals: GIL, event loops, GC, memory |
+| [X](volume-10-cloud-aws/README.md) | **AWS & Cloud Infrastructure** | Map concepts to production cloud services |
 
 ---
 
@@ -73,10 +75,10 @@ Key versions as of July 2026:
 
 ## Supporting Materials
 
-- [Glossary](glossary/) — Key terms defined precisely
-- [References](references/) — Authoritative sources cited throughout
-- [Revision Guides](revision/) — Quick-review materials for interviews
-- [Diagrams](diagrams/) — Standalone architectural diagrams
+- [Glossary](glossary/README.md) — Key terms defined precisely
+- [References](references/README.md) — Authoritative sources cited throughout
+- [Revision Guides](revision/README.md) — Quick-review materials for interviews
+- [Diagrams](diagrams/README.md) — Standalone architectural diagrams
 
 ---
 

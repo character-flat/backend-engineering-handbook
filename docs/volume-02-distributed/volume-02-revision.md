@@ -88,6 +88,13 @@
 - Priority-based shedding: keep critical requests, shed low-priority
 - gRPC propagates deadlines natively
 
+## Distributed ID Generation (Ch 13)
+- **UUIDv4**: random, 128-bit, no coordination, NOT sortable — bad for B+ Tree inserts.
+- **UUIDv7**: time-ordered UUID (48-bit ms timestamp + random). **Modern default** — sortable, no coordination.
+- **Snowflake**: 64-bit (41-bit timestamp + 10-bit machine ID + 12-bit sequence). ~4M IDs/ms. Requires machine ID management.
+- **Clock skew**: if clock goes backward, Snowflake can duplicate. Use NTP slew mode, detect backward jumps.
+- Decision: UUIDv7 (default, no coordination) → Snowflake (64-bit constraint) → DB sequence (simple, central).
+
 ---
 
 ## Key Principles

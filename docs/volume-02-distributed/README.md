@@ -30,12 +30,13 @@ This volume teaches you to reason precisely about what can go wrong when data li
 | 10 | [Idempotency and Exactly-Once](ch10-idempotency.md) | Idempotency keys, deduplication, business effects |
 | 11 | [Circuit Breakers and Retry Budgets](ch11-circuit-breakers.md) | Failure isolation, cascading failure prevention |
 | 12 | [Deadlines, Bulkheads, and Load Shedding](ch12-deadlines-bulkheads.md) | Timeout propagation, resource isolation, graceful degradation |
+| 13 | [Distributed ID Generation](ch13-distributed-id-generation.md) | UUIDv7, Snowflake, ULID, clock skew, strategy selection |
 
 ---
 
 ## The Thread
 
-**What does consistency mean?** (Ch 1) → **What is theoretically impossible?** (Ch 2) → **How do you get agreement with partial failures?** (Ch 3-6) → **How do you coordinate transactions across services?** (Ch 7-10) → **How do you prevent cascading failures?** (Ch 11-12)
+**What does consistency mean?** (Ch 1) → **What is theoretically impossible?** (Ch 2) → **How do you get agreement with partial failures?** (Ch 3-6) → **How do you coordinate transactions across services?** (Ch 7-10) → **How do you prevent cascading failures?** (Ch 11-12) → **How do you generate unique IDs without coordination?** (Ch 13)
 
 ---
 

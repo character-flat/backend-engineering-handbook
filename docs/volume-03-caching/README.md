@@ -26,15 +26,16 @@ But caching introduces **controlled inconsistency**. You deliberately serve stal
 | 6 | [Cache Warming and Penetration](ch06-warming-penetration.md) | Cold start, null object pattern, bloom filters |
 | 7 | [Cache Breakdown and Avalanche](ch07-breakdown-avalanche.md) | Hot key expiry, cascading failure |
 | 8 | [Read/Write Through and Write Behind](ch08-read-write-through.md) | Cache as system of record, async writeback |
-| 9 | [Redis Cluster and Hot Keys](ch09-redis-cluster.md) | Hash slots, sharding, hot key mitigation |
+| 9 | [Redis in Production](ch09-redis-cluster.md) | Data structures, eviction, persistence, Sentinel, Cluster, hot keys, when NOT to use Redis |
 | 10 | [Distributed Cache Consistency](ch10-cache-consistency.md) | Cache + DB consistency patterns, lease-based |
 | 11 | [Consistent Hashing](ch11-consistent-hashing.md) | Ring-based distribution, virtual nodes, rebalancing |
+| 12 | [Bloom Filters & Probabilistic Data Structures](ch12-bloom-filters.md) | Bloom filters, HyperLogLog, Count-Min Sketch, cache penetration |
 
 ---
 
 ## The Thread
 
-**Why cache?** (Ch 1) → **How to keep it fresh?** (Ch 2-3) → **What breaks under load?** (Ch 4-7) → **Alternative strategies?** (Ch 8) → **How to scale the cache itself?** (Ch 9, 11) → **How to maintain correctness?** (Ch 10)
+**Why cache?** (Ch 1) → **How to keep it fresh?** (Ch 2-3) → **What breaks under load?** (Ch 4-7) → **Alternative strategies?** (Ch 8) → **How to scale the cache itself?** (Ch 9, 11) → **How to maintain correctness?** (Ch 10) → **How to filter at scale without storing everything?** (Ch 12)
 
 ---
 

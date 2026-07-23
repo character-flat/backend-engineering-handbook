@@ -32,6 +32,9 @@ This volume opens the black box.
 | 12 | [Buffer Pool and Memory Management](ch12-buffer-pool.md) | Buffer pool LRU, adaptive hash index, change buffer, doublewrite buffer |
 | 13 | [Binary Log and Two-Phase Commit](ch13-binlog-2pc.md) | Binary log formats, internal 2PC, group commit |
 | 14 | [Replication and Read-After-Write Consistency](ch14-replication.md) | Async replication, semi-sync, replication lag, consistency patterns |
+| 15 | [NoSQL Databases and Data Modeling](ch15-nosql-data-modeling.md) | Document, key-value, graph, wide-column, SQL vs NoSQL, normalization |
+| 16 | [Database Federation](ch16-database-federation.md) | Functional partitioning, cross-domain queries, polyglot persistence |
+| 17 | [MongoDB Internals](ch17-mongodb-internals.md) | WiredTiger, BSON, replica sets, sharding, aggregation pipeline |
 
 ---
 
@@ -53,8 +56,11 @@ This volume follows one continuous thread:
 → How does the engine manage memory? (Ch 12)
 → How does MySQL coordinate between its log systems? (Ch 13)
 → How do you scale reads across multiple servers? (Ch 14)
+→ When should you reach for a non-relational database? (Ch 15)
+→ How do you split a monolithic database by domain? (Ch 16)
+→ How does MongoDB work under the hood? (Ch 17)
 
-Chapter 14 ends with a problem that Volume II solves: what happens when you need consistency guarantees that a single leader cannot provide?
+Chapter 17 completes the database fundamentals. Volume II tackles the next challenge: what happens when data lives on multiple machines and consistency becomes a spectrum?
 
 ---
 

@@ -1,4 +1,4 @@
-# Chapter 2: gRPC and Protocol Buffers
+# Chapter 2: gRPC, GraphQL, and Protocol Buffers
 
 ---
 
@@ -70,7 +70,68 @@ message GradeResponse {
 | Code generation | Optional | Required (protoc) |
 | Evolution | Flexible (add fields) | Safe (field numbers) |
 
-**Rule of thumb:** REST for external/public APIs. gRPC for internal service-to-service. Both can coexist via API gateway that translates.
+**Rule of thumb:** REST for external/public APIs. gRPC for internal service-to-service. GraphQL for flexible client-driven queries. All can coexist via API gateway.
+
+---
+
+## GraphQL
+
+GraphQL (developed by Facebook, 2015) lets clients request **exactly the data they need** — no more, no less.
+
+### Why GraphQL Exists
+
+**REST problem — over-fetching and under-fetching:**
+```
+  GET /students/7891         → returns ALL 30 fields (you only need name + grade)
+  GET /students/7891/exams   → separate request for exams
+  GET /exams/1042/questions  → separate request for questions
+  
+  3 requests, most data wasted. Mobile apps suffer (bandwidth + latency).
+```
+
+**GraphQL solution — one request, exact data:**
+```graphql
+  query {
+    student(id: 7891) {
+      name
+      grade
+      exams {
+        title
+        score
+        questions { text }
+      }
+    }
+  }
+  → ONE request. Only requested fields returned. Client controls the shape.
+```
+
+### When to Use GraphQL
+
+| Use Case | GraphQL | REST |
+|----------|---------|------|
+| Mobile apps (bandwidth-sensitive) | ✓ Exact fields | Over-fetches |
+| Multiple resource types in one view | ✓ One query | N+1 requests |
+| Rapidly evolving frontend | ✓ Client decides data | API changes needed |
+| Simple CRUD | Overkill | ✓ Simpler |
+| Caching | Difficult (POST for queries) | ✓ HTTP caching built-in |
+| File uploads | Awkward | ✓ Multipart native |
+| Public API | Growing adoption | ✓ More universal |
+
+### GraphQL Pitfalls
+
+- **N+1 query problem:** Naive resolvers query the DB for each nested field. Fix: use DataLoader for batching.
+- **No built-in caching:** Every request is POST → CDN/HTTP caching doesn't work. Need application-level cache.
+- **Complexity shifts to server:** Resolvers, schema stitching, federation for microservices.
+- **Authorization is harder:** Field-level permissions required (can't just protect endpoints).
+
+### REST vs GraphQL vs gRPC Decision
+
+```
+  Browser/mobile, flexible queries, multiple resources → GraphQL
+  Browser/mobile, simple CRUD, standard REST        → REST
+  Service-to-service, high throughput, streaming     → gRPC
+  Public API for third parties                       → REST (most universal)
+```
 
 ---
 

@@ -70,7 +70,7 @@ After:  {response_id=42, selected_option='C', ...}
 
 ### MySQL Internal Two-Phase Commit
 
-When a transaction commits, MySQL must coordinate the InnoDB redo log and the binary log. This uses an internal 2PC protocol (not to be confused with distributed 2PC in Chapter — Volume II):
+When a transaction commits, MySQL must coordinate the InnoDB redo log and the binary log. This uses an internal 2PC protocol (not to be confused with distributed 2PC in Chapter 7 — Volume II):
 
 ```
   Transaction COMMIT sequence:
