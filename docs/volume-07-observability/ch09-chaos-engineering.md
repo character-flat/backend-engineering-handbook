@@ -221,7 +221,7 @@ tc qdisc del dev eth0 root netem
 ### Level 4: Advanced Chaos
 - Multi-fault experiments (network + disk + dependency simultaneously)
 - Region-level chaos (simulate AZ/region outage)
-- Chaos in data plane (corrupt data, schema mismatches)
+- Chaos in the data plane (corrupt data, schema mismatches)
 - Game theory: red team vs blue team exercises
 
 ---

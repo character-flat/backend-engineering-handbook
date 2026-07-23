@@ -136,14 +136,14 @@ bf.might_contain("user_789_notification_456")  # False (correct) or True (false 
 
 ### 1. Cache Penetration Prevention (Volume III)
 
-Without Bloom filter: attacker sends requests for non-existent keys → every request hits the database.
+Without a Bloom filter: attacker sends requests for non-existent keys → every request hits the database.
 
 ```
 Request → Cache MISS → Database MISS → wasted DB query
                         (for non-existent key)
 ```
 
-With Bloom filter: check if the key could exist before querying the database.
+With a Bloom filter: check if the key could exist before querying the database.
 
 ```
 Request → Bloom Filter → "DEFINITELY NOT" → return 404 (no DB hit)
@@ -229,7 +229,7 @@ PFCOUNT page_views  → 2 (with ~0.81% error)
 
 ### Count-Min Sketch (Frequency Estimation)
 
-Estimates how many times each element has been seen. Similar to Bloom filter but tracks counts.
+Estimates how many times each element has been seen. Similar to a Bloom filter but tracks counts.
 
 **Use cases:** Top-K heavy hitters (trending hashtags), frequency capping in ad systems, network traffic analysis.
 

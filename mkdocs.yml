@@ -216,13 +216,6 @@ nav:
     - "📝 30-Min Revision": volume-08-system-design/volume-08-revision.md
     - "📋 Interview Cheat Sheet": volume-08-system-design/volume-08-interview-cheatsheet.md
 
-  - Resources:
-    - Glossary: glossary/README.md
-    - References: references/README.md
-    - Revision Guides: revision/README.md
-    - Diagrams: diagrams/README.md
-    - "Back-of-Envelope Estimation": references/appendix-estimation.md
-
   - "IX. Language Internals":
     - Overview: volume-09-language-internals/README.md
     - "1. Python Internals": volume-09-language-internals/ch01-python-internals.md
@@ -245,3 +238,10 @@ nav:
     - "7. AWS Cost Optimization": volume-10-cloud-aws/ch07-aws-cost.md
     - "📝 30-Min Revision": volume-10-cloud-aws/volume-10-revision.md
     - "📋 Interview Cheat Sheet": volume-10-cloud-aws/volume-10-interview-cheatsheet.md
+
+  - Resources:
+    - Glossary: glossary/README.md
+    - References: references/README.md
+    - Revision Guides: revision/README.md
+    - Diagrams: diagrams/README.md
+    - "Back-of-Envelope Estimation": references/appendix-estimation.md

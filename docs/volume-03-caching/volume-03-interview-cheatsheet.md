@@ -87,7 +87,7 @@ cluster-enabled     = yes (for sharding)
 - **Cache penetration + bloom filter** (not just "cache miss")
 - **Delayed double-delete** (not just "invalidate cache")
 - **Hash slot migration** (not just "Redis Cluster")
-- **Redo log fork penalty** (not just "RDB snapshots")
+- **COW fork penalty** (not just "RDB snapshots")
 - **Hot key sharding** (not just "Redis slow")
 
 ---

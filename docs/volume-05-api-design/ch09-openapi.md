@@ -161,7 +161,7 @@ Two workflows exist for maintaining API specifications:
 - Natural for frameworks with built-in spec generation (FastAPI, Django Ninja)
 
 **Disadvantages:**
-- API design happens in code, harder to review holistically
+- API design happens in code, making it harder to review holistically
 - Breaking changes discovered late (when spec diff is generated)
 
 ### Recommendation

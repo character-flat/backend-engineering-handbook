@@ -522,7 +522,7 @@ Key metrics to watch:
 |--------|--------------|-----------------|
 | `opcounters` | Operations per second (insert/query/update/delete) | Baseline deviation |
 | `connections.current` | Active connections | >80% of `maxIncomingConnections` |
-| `wiredTiger.cache.bytes currently in cache` | Working set in memory | >95% of cache size |
+| `wiredTiger.cache.bytes currently in the cache` | Working set in memory | >95% of cache size |
 | `repl.lag` | Secondary replication lag | >10 seconds |
 | `globalLock.currentQueue.total` | Queued operations | >0 sustained |
 | `mem.resident` | Resident memory | Approaching system RAM |

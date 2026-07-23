@@ -69,7 +69,7 @@ PEP 703 makes the GIL **optional**. Build CPython with `--disable-gil`:
 
 ### Memory Model
 
-**Reference counting** (primary): Each object has a `ob_refcnt`. When it drops to 0, the object is freed immediately. Deterministic but can't handle cycles.
+**Reference counting** (primary): Each object has an `ob_refcnt`. When it drops to 0, the object is freed immediately. Deterministic but can't handle cycles.
 
 **Cyclic garbage collector** (secondary): Detects reference cycles (A→B→A) that reference counting misses. Runs periodically. Three generations (gen0, gen1, gen2) — young objects collected more frequently.
 
@@ -127,6 +127,260 @@ async def grade_exam(submission_id):
 
 ---
 
+## CPython Object Model and Memory Allocation
+
+### Everything is an Object
+
+In CPython, **everything** is a `PyObject` — integers, strings, functions, classes, modules. Each has:
+
+```c
+// Simplified CPython object header
+typedef struct {
+    Py_ssize_t ob_refcnt;    // Reference count
+    PyTypeObject *ob_type;    // Pointer to type object
+} PyObject;
+```
+
+This means even `x = 42` allocates a heap object (though CPython pre-allocates small integers -5 to 256).
+
+### Memory Allocator Hierarchy
+
+```
+  Layer 3: Object-specific allocators (list, dict, tuple, etc.)
+  Layer 2: Python object allocator (pymalloc — arena-based for objects ≤ 512 bytes)
+  Layer 1: CPython raw memory (wraps malloc/realloc/free)
+  Layer 0: OS malloc (glibc, jemalloc)
+  
+  pymalloc: 256 KB arenas → 4 KB pools → 8-byte aligned blocks
+  Avoids calling malloc for every small object (extremely frequent in Python)
+```
+
+### Why Python Uses More Memory Than You Think
+
+```python
+import sys
+sys.getsizeof(42)           # 28 bytes (!) — PyObject header + value
+sys.getsizeof("")           # 49 bytes — string object overhead
+sys.getsizeof([])           # 56 bytes — empty list
+sys.getsizeof({})           # 64 bytes — empty dict
+
+# A list of 1M integers:
+# Naive: 1M × 28 bytes (int) + 1M × 8 bytes (pointers) + list overhead ≈ 36 MB
+# NumPy: 1M × 8 bytes (raw int64) = 8 MB — no PyObject wrapper per element
+```
+
+This is why NumPy/Pandas are essential for large datasets — they store raw C values, not Python objects.
+
+### `__slots__` — Reducing Instance Memory
+
+```python
+# Normal class: every instance gets a __dict__ (hash table for attributes)
+class User:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+sys.getsizeof(User("Alice", 30).__dict__)  # 104 bytes per instance
+
+# With __slots__: fixed attribute layout, no __dict__
+class User:
+    __slots__ = ('name', 'age')
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+# ~40% less memory per instance for small objects
+# 1M User instances: saves ~100 MB
+```
+
+---
+
+## CPython Bytecode and Execution
+
+### How Python Executes Code
+
+```
+  source.py → compile → bytecode (.pyc) → CPython VM interprets bytecode
+  
+  1. Lexer → tokens
+  2. Parser → AST (Abstract Syntax Tree)
+  3. Compiler → bytecode (series of instructions)
+  4. VM → executes bytecode instruction by instruction (interpreter loop)
+```
+
+Inspect bytecode with `dis`:
+
+```python
+import dis
+def add(a, b):
+    return a + b
+
+dis.dis(add)
+#   LOAD_FAST    0 (a)
+#   LOAD_FAST    1 (b)
+#   BINARY_ADD
+#   RETURN_VALUE
+```
+
+### Why Python Is "Slow"
+
+Each bytecode instruction goes through the **interpreter loop** — a giant C switch statement. Every operation involves:
+1. Fetch the next bytecode instruction
+2. Decode the operation
+3. Dispatch to the C function implementing it
+4. Type-check operands (dynamic typing → runtime checks)
+5. Execute the operation
+
+Compare with compiled languages where operations translate directly to CPU instructions.
+
+### Optimizations
+
+- **`__pycache__`**: cached `.pyc` bytecode files avoid recompilation
+- **Peephole optimizer**: constant folding (`3 * 5` → `15` at compile time)
+- **Specializing adaptive interpreter** (3.11+): bytecode instructions specialize at runtime for observed types
+- **PyPy JIT**: traces hot code paths and compiles to machine code (2-5× faster for long-running programs, but less C extension compatibility)
+
+---
+
+## Decorators, Descriptors, and Metaclasses (Under the Hood)
+
+### Decorators Are Just Function Composition
+
+```python
+@cache
+def expensive(n):
+    ...
+
+# Is exactly: expensive = cache(expensive)
+# The decorator receives the function, returns a wrapper
+```
+
+### The Descriptor Protocol (How @property Works)
+
+```python
+class Property:
+    def __get__(self, obj, objtype=None):    # Called on attribute access
+        return self.fget(obj)
+    def __set__(self, obj, value):           # Called on attribute assignment
+        self.fset(obj, value)
+
+# @property is a descriptor. So is @classmethod, @staticmethod, __slots__
+# Understanding descriptors = understanding how Python attribute access works
+```
+
+### Metaclasses (How `class` Works)
+
+```python
+class MyClass:       # → type('MyClass', (object,), {'methods': ...})
+    pass
+
+# `type` is the default metaclass. It creates class objects.
+# Django models, SQLAlchemy declarative base, and dataclasses all use metaclasses/class decorators
+# to generate code at class creation time.
+```
+
+---
+
+## Common Performance Patterns
+
+### String Concatenation
+
+```python
+# BAD: O(n²) — creates new string each iteration
+result = ""
+for item in items:
+    result += str(item)
+
+# GOOD: O(n) — joins at the end
+result = "".join(str(item) for item in items)
+```
+
+### Dict Comprehension vs Loop
+
+```python
+# Comprehensions are faster — bytecode is optimized for them
+squares = {x: x**2 for x in range(1000)}  # faster than loop + assignment
+```
+
+### Avoiding Repeated Attribute Lookups in Hot Loops
+
+```python
+# BAD: attribute lookup on every iteration
+for item in large_list:
+    self.results.append(item.process())
+
+# BETTER: local references
+append = self.results.append
+for item in large_list:
+    append(item.process())
+```
+
+### Generator Expressions for Memory Efficiency
+
+```python
+# List: allocates all 10M items in memory
+total = sum([x**2 for x in range(10_000_000)])  # ~80 MB RAM
+
+# Generator: processes one item at a time
+total = sum(x**2 for x in range(10_000_000))    # ~0 MB extra RAM
+```
+
+---
+
+## Production Python Patterns
+
+### Connection Pooling
+
+```python
+# SQLAlchemy connection pool — reuse DB connections
+engine = create_engine(
+    "postgresql://...",
+    pool_size=20,           # Keep 20 connections warm
+    max_overflow=10,        # Allow 10 more under load
+    pool_timeout=30,        # Wait max 30s for a connection
+    pool_recycle=1800,      # Recycle connections every 30 min (avoid stale)
+)
+```
+
+### Profiling
+
+```python
+# CPU profiling
+python -m cProfile -o profile.out app.py
+# Then: snakeviz profile.out (visual flame graph)
+
+# Memory profiling
+pip install memory-profiler
+@profile
+def process_data():
+    ...
+# python -m memory_profiler app.py
+
+# Line-by-line timing
+pip install line-profiler
+@profile
+def hot_function():
+    ...
+# kernprof -l -v app.py
+```
+
+### Type Hints (Performance and Maintainability)
+
+```python
+from typing import Optional
+from pydantic import BaseModel
+
+class OrderRequest(BaseModel):
+    user_id: str
+    items: list[dict[str, int]]
+    coupon_code: Optional[str] = None
+
+# Pydantic validates at runtime. mypy checks at build time.
+# FastAPI uses type hints for automatic request validation + OpenAPI generation.
+```
+
+---
+
 ## Interview Translation
 
 **Question: "Explain the GIL."**
@@ -138,11 +392,16 @@ async def grade_exam(submission_id):
 ## Revision Box
 
 - **GIL**: one thread executes Python bytecode at a time. Affects CPU-bound, not I/O-bound.
-- **Reference counting** + **cyclic GC** (generational, 3 generations) = Python memory management
+- **Reference counting** + **cyclic GC** (generational, 3 generations) = Python memory management.
+- **pymalloc**: arena-based allocator for small objects (≤512 bytes). Avoids malloc per object.
+- **Everything is a PyObject**: even `int` = 28 bytes. Use NumPy for large numeric arrays.
+- **`__slots__`**: eliminates `__dict__` per instance → ~40% less memory for small objects.
 - **asyncio**: single-threaded, cooperative multitasking. Best for I/O-bound. `await` yields control.
 - **multiprocessing**: separate processes, separate GILs. Best for CPU-bound.
 - **Free-threaded Python** (3.13+ experimental): no GIL, true multi-threading. Not production-ready yet.
-- **Celery pools**: prefork (CPU) vs gevent (I/O) — matches the concurrency model to the workload
-- CPython is the reference implementation. PyPy is faster (JIT) but less compatible with C extensions.
+- **Bytecode**: source → AST → bytecode → interpreter loop. Specializing interpreter (3.11+) speeds hot paths.
+- **Profiling**: `cProfile` for CPU, `memory-profiler` for RAM, `line-profiler` for hot functions.
+- **Celery pools**: prefork (CPU) vs gevent (I/O) — matches the concurrency model to the workload.
+- CPython is the reference implementation. PyPy (JIT, 2-5× faster) for long-running programs.
 
 **Next: [JavaScript/Node.js Internals →](ch02-javascript-internals.md)**

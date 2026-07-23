@@ -246,7 +246,7 @@ For most systems, recommend **UUIDv7** — time-sortable, no coordination, works
 
 **Q: Why not just use auto-increment in a distributed database?**
 
-A: Auto-increment requires a single sequence source, which is a bottleneck and single point of failure. With sharding, you'd need separate ranges per shard (Flickr approach), which wastes IDs and doesn't scale. Snowflake or UUIDv7 eliminate this coordination entirely.
+A: Auto-increment requires a single sequence source, which is a bottleneck and single point of failure. With sharding, you'd need separate ranges per shard (Flickr approach), which wastes IDs and doesn't scale. Both Snowflake and UUIDv7 eliminate this coordination entirely.
 
 ---
 
